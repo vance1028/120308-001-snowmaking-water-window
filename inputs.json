@@ -1,0 +1,122 @@
+{
+  "gun": [
+    {
+      "id": "p1",
+      "type": "legacy",
+      "unit": "G1",
+      "boot": "w",
+      "area": "west",
+      "total": 12,
+      "kind": "spray",
+      "at": 9
+    },
+    {
+      "id": "p2",
+      "type": "tagged",
+      "unit": "G2",
+      "boot": "e",
+      "area": "east",
+      "kind": "prime",
+      "at": 12,
+      "total": 6
+    },
+    {
+      "id": "p3",
+      "type": "legacy",
+      "unit": "G1",
+      "boot": "w",
+      "area": "west",
+      "total": 17,
+      "kind": "spray",
+      "at": 11
+    }
+  ],
+  "feed": [
+    {
+      "id": "x1",
+      "kind": "reserve",
+      "unit": "G1",
+      "source": "main",
+      "qty": 12
+    },
+    {
+      "id": "x2",
+      "kind": "request",
+      "unit": "G2",
+      "source": "main",
+      "qty": 10
+    },
+    {
+      "id": "x3",
+      "kind": "return",
+      "unit": "G1",
+      "source": "main",
+      "qty": 3,
+      "at": 18
+    }
+  ],
+  "supply": [
+    {
+      "id": "main",
+      "cap": 18
+    },
+    {
+      "id": "aux",
+      "cap": 10
+    }
+  ],
+  "wet": [
+    {
+      "covers": [
+        "west"
+      ],
+      "window": [
+        8,
+        12
+      ],
+      "ok": true
+    },
+    {
+      "covers": [
+        "east"
+      ],
+      "window": [
+        11,
+        13
+      ],
+      "ok": false
+    }
+  ],
+  "survey": [
+    {
+      "id": "a1",
+      "section": "W-1",
+      "area": "west",
+      "kind": "accepted",
+      "at": 14
+    },
+    {
+      "id": "a2",
+      "section": "E-1",
+      "area": "east",
+      "kind": "short",
+      "at": 16
+    }
+  ],
+  "zoneJobs": [
+    {
+      "id": "j1",
+      "zone": "west",
+      "kind": "signed",
+      "section": "W-1",
+      "at": 15
+    },
+    {
+      "id": "j2",
+      "zone": "east",
+      "kind": "redo",
+      "section": "E-1",
+      "at": 17
+    }
+  ]
+}
