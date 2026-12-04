@@ -1,0 +1,136 @@
+{
+  "context": {
+    "scenario": "两张交区承诺都已生效，东段可接受确认过的窄范围先交，西段训练队只在原时窗内接受整段。原班归还同一套可调供水设备后，到西段窗口截止只够一次实地转接。两边全段无法同时完成时，实际签收过的实物面积、保留的原承诺和接受的新窗口都要能核查；晚来的旧枪事实只能归原用途。"
+  },
+  "contracts": [
+    {
+      "id": "east",
+      "sector": "E",
+      "window": [
+        18,
+        26
+      ],
+      "need": "joined",
+      "acceptedPartial": "outer",
+      "partialDeadline": 24
+    },
+    {
+      "id": "west",
+      "sector": "W",
+      "window": [
+        18,
+        26
+      ],
+      "need": "full",
+      "acceptsDelay": false
+    }
+  ],
+  "before": [
+    {
+      "kind": "issued",
+      "facility": "pump",
+      "owner": "previous-shift",
+      "at": 16
+    },
+    {
+      "kind": "device-return",
+      "facility": "pump",
+      "at": 20
+    },
+    {
+      "kind": "compatible-route",
+      "sector": "E",
+      "facility": "pump",
+      "span": [
+        20,
+        26
+      ],
+      "cycle": 6
+    },
+    {
+      "kind": "compatible-route",
+      "sector": "W",
+      "facility": "pump",
+      "span": [
+        20,
+        26
+      ],
+      "cycle": 6
+    },
+    {
+      "kind": "physical-survey",
+      "sector": "E",
+      "coverage": "outer",
+      "at": 20
+    }
+  ],
+  "branches": [
+    [
+      {
+        "kind": "allocated",
+        "sector": "E",
+        "span": [
+          20,
+          26
+        ],
+        "at": 20
+      },
+      {
+        "kind": "physical-survey",
+        "sector": "E",
+        "coverage": "joined",
+        "at": 26
+      },
+      {
+        "kind": "sector-signed",
+        "sector": "E",
+        "coverage": "joined",
+        "at": 26
+      },
+      {
+        "kind": "window-lost",
+        "sector": "W",
+        "at": 26
+      },
+      {
+        "kind": "next-job-asked",
+        "sector": "W",
+        "at": 27
+      }
+    ],
+    [
+      {
+        "kind": "sector-signed",
+        "sector": "E",
+        "coverage": "outer",
+        "at": 21
+      },
+      {
+        "kind": "allocated",
+        "sector": "W",
+        "span": [
+          20,
+          26
+        ],
+        "at": 20
+      },
+      {
+        "kind": "physical-survey",
+        "sector": "W",
+        "coverage": "full",
+        "at": 26
+      },
+      {
+        "kind": "sector-signed",
+        "sector": "W",
+        "coverage": "full",
+        "at": 26
+      },
+      {
+        "kind": "next-job-asked",
+        "sector": "E",
+        "at": 27
+      }
+    ]
+  ]
+}
